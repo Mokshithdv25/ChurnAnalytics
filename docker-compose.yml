@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  churn-dashboard:
+    build: .
+    container_name: telco-churn-dashboard
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./WA_Fn-UseC_-Telco-Customer-Churn.csv:/app/WA_Fn-UseC_-Telco-Customer-Churn.csv:ro
+      - ./static:/app/static:ro
+      - ./templates:/app/templates:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+

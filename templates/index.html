@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telco Customer Churn Analytics Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Telco Customer Churn Analytics</h1>
+            <p class="subtitle">Product Management & Analytics Dashboard</p>
+        </header>
+
+        <!-- Overview Cards -->
+        <section class="overview-section">
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <div class="card-content">
+                    <h3 id="total-customers">-</h3>
+                    <p>Total Customers</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📉</div>
+                <div class="card-content">
+                    <h3 id="churn-rate">-</h3>
+                    <p>Churn Rate</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <div class="card-content">
+                    <h3 id="avg-monthly">-</h3>
+                    <p>Avg Monthly Charges</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📅</div>
+                <div class="card-content">
+                    <h3 id="avg-tenure">-</h3>
+                    <p>Avg Tenure (months)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Revenue Impact -->
+        <section class="revenue-section">
+            <div class="section-header">
+                <h2>💵 Revenue Impact Analysis</h2>
+            </div>
+            <div class="revenue-cards">
+                <div class="revenue-card loss">
+                    <h3>Lost Revenue</h3>
+                    <p class="revenue-amount" id="lost-revenue">$0</p>
+                    <span class="revenue-percentage" id="revenue-loss-pct">0%</span>
+                </div>
+                <div class="revenue-card retained">
+                    <h3>Retained Revenue</h3>
+                    <p class="revenue-amount" id="retained-revenue">$0</p>
+                </div>
+                <div class="revenue-card projection">
+                    <h3>Projected Annual Loss</h3>
+                    <p class="revenue-amount" id="projected-loss">$0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="chart-container">
+                <div class="section-header">
+                    <h2>📈 Churn by Contract Type</h2>
+                </div>
+                <canvas id="contract-chart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <div class="section-header">
+                    <h2>🌐 Churn by Internet Service</h2>
+                </div>
+                <canvas id="internet-chart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <div class="section-header">
+                    <h2>💳 Churn by Payment Method</h2>
+                </div>
+                <canvas id="payment-chart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <div class="section-header">
+                    <h2>⏱️ Churn by Tenure</h2>
+                </div>
+                <canvas id="tenure-chart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <div class="section-header">
+                    <h2>👤 Churn by Demographics</h2>
+                </div>
+                <div class="demographics-grid">
+                    <canvas id="gender-chart"></canvas>
+                    <canvas id="senior-chart"></canvas>
+                    <canvas id="partner-chart"></canvas>
+                    <canvas id="dependents-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="section-header">
+                    <h2>💼 Service Usage Analysis</h2>
+                </div>
+                <canvas id="services-chart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <div class="section-header">
+                    <h2>💲 Charges Comparison</h2>
+                </div>
+                <canvas id="charges-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- Key Insights -->
+        <section class="insights-section">
+            <div class="section-header">
+                <h2>🔍 Key Insights</h2>
+            </div>
+            <div class="insights-grid" id="insights-container">
+                <!-- Insights will be populated by JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Telco Customer Churn Analytics Dashboard | Built for Product Management & Analytics</p>
+    </footer>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
+
